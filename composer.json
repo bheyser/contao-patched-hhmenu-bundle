@@ -1,5 +1,5 @@
 {
-    "name": "bheyser/contao-menu-bundle",
+    "name": "bheyser/contao-patched-hhmenu-bundle",
     "type": "contao-bundle",
     "description": "This bundle adds a multi-level menu module for the Contao CMS.",
     "keywords": [
