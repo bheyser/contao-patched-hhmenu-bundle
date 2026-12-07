@@ -6,14 +6,11 @@ use Contao\CoreBundle\ContaoCoreBundle;
 use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
 use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
-use Contao\ManagerPlugin\Config\ContainerBuilder;
-use Contao\ManagerPlugin\Config\ExtensionPluginInterface;
-use HeimrichHannot\MenuBundle\ContaoMenuBundle;
-use HeimrichHannot\UtilsBundle\Container\ContainerUtil;
+use HeimrichHannot\MenuBundle\HeimrichHannotContaoMenuBundle;
 use Contao\ManagerPlugin\Config\ConfigPluginInterface;
 use Symfony\Component\Config\Loader\LoaderInterface;
 
-class Plugin implements BundlePluginInterface, ExtensionPluginInterface, ConfigPluginInterface
+class Plugin implements BundlePluginInterface, ConfigPluginInterface
 {
     /**
      * {@inheritdoc}
@@ -21,23 +18,8 @@ class Plugin implements BundlePluginInterface, ExtensionPluginInterface, ConfigP
     public function getBundles(ParserInterface $parser)
     {
         return [
-            BundleConfig::create(ContaoMenuBundle::class)->setLoadAfter([ContaoCoreBundle::class]),
+            BundleConfig::create(HeimrichHannotContaoMenuBundle::class)->setLoadAfter([ContaoCoreBundle::class]),
         ];
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function getExtensionConfig($extensionName, array $extensionConfigs, ContainerBuilder $container)
-    {
-        $extensionConfigs = ContainerUtil::mergeConfigFile(
-            'huh_encore',
-            $extensionName,
-            $extensionConfigs,
-            __DIR__ . '/../Resources/config/config_encore.yml'
-        );
-
-        return $extensionConfigs;
     }
 
     /**
@@ -45,6 +27,6 @@ class Plugin implements BundlePluginInterface, ExtensionPluginInterface, ConfigP
      */
     public function registerContainerConfiguration(LoaderInterface $loader, array $managerConfig)
     {
-        $loader->load('@ContaoMenuBundle/Resources/config/services.yml');
+        $loader->load('@HeimrichHannotContaoMenuBundle/config/services.yaml');
     }
 }
