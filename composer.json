@@ -22,7 +22,6 @@
     "require": {
         "php": "^8.0",
         "contao/core-bundle": "^5.0",
-        "heimrichhannot/contao-utils-bundle": "^2.116",
         "heimrichhannot/contao-encore-contracts": "^1.0"
     },
     "require-dev": {
