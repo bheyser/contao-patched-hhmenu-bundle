@@ -15,7 +15,6 @@ use Contao\ModuleNavigation;
 use Contao\PageModel;
 use Contao\StringUtil;
 use Contao\System;
-use HeimrichHannot\UtilsBundle\Util\Utils;
 
 class MenuModule extends ModuleNavigation
 {
@@ -88,8 +87,6 @@ class MenuModule extends ModuleNavigation
         // add module data to nav template
         $this->Template->items = $this->renderNavigation($trail[$level], 1, $host, $lang, $this);
 
-        $stringUtil = System::getContainer()->get(Utils::class)->string();
-
         $dataAttributeFields = [
             'huhMenu_maxTriggerLevel',
             'huhMenu_openDelay',
@@ -104,7 +101,11 @@ class MenuModule extends ModuleNavigation
         foreach ($dataAttributeFields as $name) {
             $unprefixed = preg_replace('@^huhMenu_@i', '', $name);
 
-            $dataAttributes[$stringUtil->camelCaseToDashed($unprefixed)] = $this->Template->{$name};
+            $unprefixedDashed = ltrim(strtolower(
+                preg_replace('/[A-Z]([A-Z](?![a-z]))*/', '-$0', $unprefixed)
+            ), '-');
+
+            $dataAttributes[$unprefixedDashed] = $this->Template->{$name};
         }
 
         $this->Template->dataAttributes = $dataAttributes;
